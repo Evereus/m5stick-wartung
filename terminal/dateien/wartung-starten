@@ -1,0 +1,14 @@
+#!/bin/sh
+# Wird über pkexec als root gestartet – erst nach Eingabe des Root-Passworts.
+# Startet die Brücke; die läuft selbst ohne Rechte als Benutzer stick-wartung.
+set -e
+if [ "$(id -u)" != 0 ]; then
+    echo "Nur über pkexec aufrufen." >&2
+    exit 1
+fi
+if [ ! -e /dev/stick-wartung ]; then
+    echo "Wartungs-Stick ist nicht angesteckt." >&2
+    exit 1
+fi
+logger -t stick-wartung "Wartungs-WLAN freigegeben (angefragt von UID ${PKEXEC_UID:-unbekannt})"
+exec systemctl start stick-wartung-bruecke.service

@@ -1,0 +1,9 @@
+[Unit]
+Description=Wartungs-WLAN: Root-Freigabe anfragen
+# Benutzer-Dienst: wird von udev beim Einstecken des Sticks in der Sitzung gestartet.
+BindsTo=dev-stick\x2dwartung.device
+After=dev-stick\x2dwartung.device
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/stick-wartung/wartung-anfragen

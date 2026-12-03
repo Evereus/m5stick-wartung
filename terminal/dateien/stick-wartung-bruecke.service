@@ -1,0 +1,43 @@
+[Unit]
+Description=Wartungs-WLAN (Brücke zum Wartungs-Stick)
+Documentation=file:///usr/local/lib/stick-wartung/LIESMICH.md
+# Läuft nur, solange der Stick steckt. Gestartet wird ausschließlich über
+# wartung-starten (pkexec mit Root-Passwort) – kein Autostart.
+BindsTo=dev-stick\x2dwartung.device
+After=dev-stick\x2dwartung.device
+
+[Service]
+Type=simple
+User=stick-wartung
+Group=stick-wartung
+ExecStart=/usr/bin/python3 -I /usr/local/lib/stick-wartung/stick_wartung_bruecke.py --geraet /dev/stick-wartung --ports @PORTS@
+Restart=no
+
+# Netz: ausschließlich 127.0.0.1 / ::1 erreichbar (vom Kernel durchgesetzt)
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+# Gerät: nur serielle USB-Schnittstellen
+DevicePolicy=closed
+DeviceAllow=char-ttyACM rw
+
+# Sonst nichts darf
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0077

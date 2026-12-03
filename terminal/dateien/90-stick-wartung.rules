@@ -1,0 +1,7 @@
+# Wartungs-Stick (M5StickC Plus2, USB-Seriell-Chip CH9102)
+# Nur der Stick mit dieser Seriennummer wird erkannt. Das Gerät gehört allein dem
+# Systembenutzer stick-wartung, ModemManager lässt es in Ruhe, und in der grafischen
+# Sitzung wird die Root-Freigabe angefragt.
+ACTION!="remove", SUBSYSTEM=="tty", ENV{ID_VENDOR_ID}=="1a86", ENV{ID_MODEL_ID}=="55d4", ENV{ID_SERIAL_SHORT}=="@SERIENNUMMER@", \
+  OWNER="stick-wartung", GROUP="stick-wartung", MODE="0600", SYMLINK+="stick-wartung", \
+  ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="stick-wartung-freigabe.service"

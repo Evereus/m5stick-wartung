@@ -1,0 +1,21 @@
+#!/bin/sh
+# Läuft in der Sitzung des angemeldeten Benutzers, sobald der Wartungs-Stick steckt.
+# Öffnet über pkexec das Passwortfenster; nur mit Root-Passwort geht das WLAN auf.
+
+if [ -z "$DISPLAY$WAYLAND_DISPLAY" ]; then
+    echo "Keine grafische Sitzung – keine Freigabe-Abfrage."
+    exit 0
+fi
+if systemctl is-active -q stick-wartung-bruecke.service; then
+    echo "Wartungs-WLAN läuft bereits."
+    exit 0
+fi
+
+pkexec /usr/local/lib/stick-wartung/wartung-starten
+rc=$?
+case $rc in
+    0)       echo "Freigabe erteilt, Wartungs-WLAN wird geöffnet." ;;
+    126|127) echo "Freigabe abgelehnt oder abgebrochen. Für einen neuen Versuch den Stick neu einstecken." ;;
+    *)       echo "Freigabe fehlgeschlagen (Code $rc)." ;;
+esac
+exit 0

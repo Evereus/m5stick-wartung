@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>M5Stick-Wartung</vendor>
+  <action id="io.github.evereus.stickwartung.starten">
+    <description>Wartungs-WLAN öffnen</description>
+    <message>Der Wartungs-Stick möchte ein WLAN für Wartungszugriffe öffnen. Zur Freigabe bitte das Root-Passwort eingeben.</message>
+    <icon_name>network-wireless</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/lib/stick-wartung/wartung-starten</annotate>
+  </action>
+</policyconfig>

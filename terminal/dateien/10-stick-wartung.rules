@@ -1,0 +1,8 @@
+// Wartungs-WLAN: Freigabe nur mit dem Root-Passwort, nicht mit dem
+// Passwort eines sudo-Benutzers. Der Name beginnt mit 10-, damit die Regel vor
+// Debians 50-default.rules (sudo-Gruppe) greift – die erste passende Admin-Regel gewinnt.
+polkit.addAdminRule(function(action, subject) {
+    if (action.id == "io.github.evereus.stickwartung.starten") {
+        return ["unix-user:0"];
+    }
+});
